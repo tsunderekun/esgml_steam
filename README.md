@@ -23,6 +23,16 @@
 
 ---
 
+## 🚀 Установка и требования
+
+* **Игра:** «Бесконечное лето» (Everlasting Summer) для Steam (app ID `331470`) с поддержкой Мастерской Steam.
+* **Загрузчик:** подпишитесь на [ESGML в Мастерской Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=1515489831) (ID `1515489831`) — файлы загрузчика и встроенный каталог модов приходят вместе с модом.
+* **Автономный режим:** если каталог Мастерской не найден, загрузчик использует `game/mods/esgml` как каталог для скачанных модов.
+* **Python не нужен** для запуска загрузчика в игре — он написан на Ren'Py.
+* **ESGML SDK** (папка `sdk/`) работает на любом Python 3 без сторонних пакетов; для сборки автономных EXE нужен PyInstaller.
+
+---
+
 ## ✨ Ключевые возможности ESGML v4.2
 
 * **Огромный каталог (70+ модификаций)**: В поставку включено 10 тематических батчей восстановленных проектов, пропавших из Steam Workshop.
@@ -118,14 +128,15 @@ init 5 python:
 * **`core/steam_checker.py`** — Пакетная проверка статуса модов в Steam Web API (до 100 модов в пачке).
 * **`core/batch.py`** — Сверка локальной коллекции модов с актуальным состоянием Steam Workshop для выявления удалённых модификаций.
 * **`upload_archive_org.py`** — Загрузчик на Internet Archive через S3 API с поддержкой докачки и защиты от троттлинга.
-* **`esgml_cli.py`** — Консольный интерфейс со всеми командами (`inspect`, `unpack`, `pack`, `adapt`, `check-steam`, `audit`).
+* **`esgml_cli.py`** — Консольный интерфейс: `adapt`, `rpa-pack`, `rpa-unpack`, `rpa-list`, `rpyc-info`, `rpyc-decompile`, `steam-check`, `batch-scan`.
 * **`esgml_gui.py`** — Графический интерфейс на Tkinter с тёмной темой и пакетной обработкой.
 
 ### Сборка автономного EXE:
 ```bash
+python -m pip install pyinstaller
 python sdk/build_exe.py
 ```
-Создаст единый бинарник `dist_sdk/ESGML_SDK.exe`.
+Скрипт собирает два бинарника в `dist_bin/`: `dist_bin/ESGML_Tool_GUI/ESGML_Tool_GUI.exe` (GUI) и `dist_bin/esgml_cli.exe` (CLI).
 
 ---
 
@@ -140,7 +151,7 @@ python sdk/build_exe.py
 4. Заливает полученный комплект на Internet Archive через `sdk/upload_archive_org.py`.
 5. Генерирует готовый файл `repos/<mod_id>.rpy`.
 
-Готовый универсальный системный промпт для ИИ доступен в [Разделе 11 ESGML_GUIDE.md](docs/ESGML_GUIDE.md#11-адаптация-модов-с-помощью-ии-агентов).
+Готовый универсальный системный промпт для ИИ доступен в [Разделе 11 ESGML_GUIDE.md](docs/ESGML_GUIDE.md#11-адаптация-модов-с-помощью-ии-агентов-ai-agent-assisted-pipeline).
 
 ---
 

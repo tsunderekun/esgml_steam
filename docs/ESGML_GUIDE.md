@@ -189,7 +189,7 @@ SDK содержит полнофункциональные инструмент
 В SDK встроен скоростной анализатор архивов Мастерской Steam через официальный **Steam Web API** с пакетированием до 100 модов в одном HTTP-запросе:
 
 ```bash
-python sdk/esgml_cli.py batch-scan "E:/ANALGAYPORNSTEAM/steamapps/workshop/content/331470" --check-steam --out-md workshop_report.md
+python sdk/esgml_cli.py batch-scan "E:/SteamLibrary/steamapps/workshop/content/331470" --check-steam --out-md workshop_report.md
 ```
 
 ### Возможности анализатора:
